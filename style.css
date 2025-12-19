@@ -1,0 +1,615 @@
+html {
+    scroll-behavior: smooth;}
+/* --- RESET & VARIABLES --- */
+:root {
+    --bg-color: #FDFBF7; /* Warna Krem Kertas Tua */
+    --text-color: #2C2C2C; /* Hitam Pudar */
+    --accent-color: #A63D40; /* Merah Bata Vintage */
+    --secondary-color: #E9B44C; /* Kuning Mustard */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --border-style: 1px solid #2C2C2C;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    border-bottom: var(--border-style);
+    background-color: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.cart-icon { position: relative; }
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.hamburger { display: none; }
+
+/* --- HERO SECTION --- */
+/* --- HERO SLIDER BARU --- */
+.hero-slider {
+    position: relative;
+    height: 80vh; /* Tinggi sama seperti sebelumnya */
+    width: 100%;
+    overflow: hidden; /* Sembunyikan slide yang tidak terlihat */
+    border-bottom: var(--border-style);
+}
+
+.slider-track {
+    display: flex; 
+    height: 100%;
+    width: 200%; /* Karena ada 2 slide, total lebar 200% */
+    transition: transform 0.5s ease-in-out; /* Animasi geser */
+}
+
+.slide {
+    width: 50%; /* Setiap slide mengambil 50% dari track (100% dari viewport) */
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Background Images Baru */
+/* OPSI 1: LIFESTYLE */
+
+/* Update di style.css */
+
+.slide-1 {
+    /* Gambar Baju Vintage Estetik */
+    background: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+}
+
+.slide-2 {
+    /* Gambar Rak Jaket Pria Branded (Kesan Rare Gems) */
+    background: url('https://images.unsplash.com/photo-1601333144130-8cbb312386b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+}
+
+
+/* Tambahkan/Update di style.css */
+
+/* Kotak 1: 90's Outerwear (Gambar Jaket Varsity/Denim) */
+.collection-item:nth-child(1) img {
+    content: url('https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+}
+
+/* Kotak 2: Classic Tops (Gambar Kemeja Vintage/Polo Branded) */
+.collection-item:nth-child(2) img {
+    content: url('https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+}
+
+/* Kotak 3: Retro Bottoms (Gambar Celana Jeans Levi's/Korduroi) */
+.collection-item:nth-child(3) img {
+    content: url('https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+}
+
+/* Overlay agar teks tetap terbaca, diterapkan per slide */
+.slide::after {
+    content: '';
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.4);
+}
+.hero-content { 
+    /* Pastikan konten di atas overlay */
+    z-index: 2; 
+    color: #fff;
+    /* Style lainnya sama seperti sebelumnya */
+}
+
+
+/* Slider Navigation Buttons (Panah) */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid white;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s;
+    font-size: 1.2rem;
+}
+
+.slider-nav:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+/* Slider Dots (Titik Indikator) */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: var(--secondary-color); /* Warna Mustard */
+    border: 2px solid #fff;
+}
+
+.tagline {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+
+
+.sub-text {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    border: 1px solid transparent;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    border-color: #fff;
+    color: #fff;
+}
+
+/* --- FEATURES --- */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 3rem 5%;
+    border-bottom: var(--border-style);
+    background-color: #f4f1e6;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-item i {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+/* --- PRODUCTS --- */
+.section-padding { padding: 4rem 5%; }
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    border: var(--border-style);
+    transition: 0.3s;
+    background: #fff;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 0px var(--text-color);
+}
+
+.product-image {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-bottom: var(--border-style);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent-color);
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.product-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-info .price {
+    color: var(--accent-color);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.btn-cart {
+    background: transparent;
+    border: 1px solid var(--text-color);
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.btn-cart:hover {
+    background: var(--text-color);
+    color: #fff;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #222;
+    color: #fff;
+    padding: 4rem 5% 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand h2 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links h3, .footer-social h3 {
+    font-family: var(--font-heading);
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.footer-social .social-icons i {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-social .social-icons i:hover { color: var(--secondary-color); }
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; font-size: 1.5rem; cursor: pointer; }
+    .hero h1 { font-size: 2.5rem; }
+}
+
+
+/* --- PASTE INI DI BAGIAN BAWAH FILE CSS ANDA --- */
+
+/* 1. SEARCH FORM STYLE */
+.search-form {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transform: scale(0); /* Tersembunyi default */
+    transition: transform 0.3s ease;
+}
+
+.search-form.active {
+    transform: scale(1); /* Muncul saat aktif */
+}
+
+.search-form input {
+    width: 50%;
+    padding: 1rem;
+    font-size: 1.5rem;
+    color: #fff;
+    background: none;
+    border: none;
+    border-bottom: 2px solid #fff;
+    font-family: var(--font-heading);
+}
+
+.search-form input::placeholder { color: #ccc; }
+.search-form label { font-size: 2rem; color: #fff; margin-left: 1rem; cursor: pointer; }
+#close-search {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* 2. LOGIN MODAL STYLE */
+.login-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none; /* Klik tembus saat hidden */
+    transition: 0.3s;
+}
+
+.login-container.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.login-form {
+    background: var(--bg-color);
+    padding: 3rem;
+    width: 350px;
+    text-align: center;
+    position: relative;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.2);
+    border: 1px solid #000;
+}
+
+.login-form h3 { font-family: var(--font-heading); margin-bottom: 1rem; font-size: 2rem; }
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #f4f1e6;
+    border: 1px solid #ccc;
+}
+#close-login {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.register-link { margin-top: 1rem; font-size: 0.9rem; }
+.register-link a { color: var(--accent-color); font-weight: bold; }
+
+/* 3. CART SIDEBAR STYLE */
+.cart-sidebar {
+    position: fixed;
+    top: 0; right: -100%; /* Sembunyi di kanan layar */
+    width: 350px;
+    height: 100vh;
+    background: #fff;
+    z-index: 1001;
+    padding: 20px;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.active { right: 0; } /* Muncul */
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.cart-header h3 { font-family: var(--font-heading); }
+#close-cart { font-size: 1.5rem; cursor: pointer; }
+
+.cart-items { flex: 1; overflow-y: auto; }
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+.cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+.item-details h4 { font-size: 0.9rem; font-weight: bold; }
+.item-details p { color: var(--accent-color); font-size: 0.9rem; }
+.remove-item { color: red; cursor: pointer; font-size: 0.8rem; margin-left: auto; }
+
+.cart-footer { border-top: 1px solid #eee; padding-top: 20px; }
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+/* --- COLLECTIONS SECTION STYLE --- */
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.collection-item {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border: var(--border-style);
+    cursor: pointer;
+}
+
+/* Gambar Background */
+.collection-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Efek Zoom saat Hover */
+.collection-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay Gelap supaya tulisan terbaca */
+.collection-item::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    transition: 0.3s;
+}
+
+.collection-item:hover::after {
+    background: rgba(0, 0, 0, 0.2); /* Lebih terang saat dihover */
+}
+
+/* Teks di tengah */
+.collection-content {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+}
+
+.collection-content h3 {
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.btn-link {
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.btn-link:hover {
+    border-bottom: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+
